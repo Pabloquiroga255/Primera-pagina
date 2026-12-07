@@ -17,6 +17,7 @@
     <ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#imc">IMC</a></li>
       <li><a href="#planes">Planes</a></li>
       <li><a href="#contacto" class="boton-menu">Empieza hoy</a></li>
     </ul>
@@ -114,28 +115,66 @@
       </div>
     </section>
 
+    <!-- ===== Calculadora de IMC ===== -->
+    <section id="imc" class="seccion">
+      <h2 class="titulo">Calcula tu <span>IMC</span></h2>
+      <p class="subtitulo">El Índice de Masa Corporal es un punto de partida para conocer tu estado físico.</p>
+
+      <div class="imc-caja">
+        <form id="form-imc" class="imc-form" novalidate>
+          <div class="campo">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" id="peso" placeholder="Ej: 70" min="1" step="0.1">
+          </div>
+          <div class="campo">
+            <label for="estatura">Estatura (cm)</label>
+            <input type="number" id="estatura" placeholder="Ej: 175" min="1" step="0.1">
+          </div>
+          <button type="submit" class="boton">Calcular</button>
+        </form>
+
+        <div id="imc-resultado" class="imc-resultado">
+          <p class="imc-numero">--</p>
+          <p class="imc-categoria">Ingresa tus datos</p>
+          <div class="imc-barra"><span id="imc-marcador"></span></div>
+          <p class="imc-nota">Es un valor de referencia, no reemplaza una evaluación profesional.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Planes ===== -->
     <section id="planes" class="seccion">
       <h2 class="titulo">Elige tu <span>plan</span></h2>
       <p class="subtitulo">Opciones para cada objetivo.</p>
 
+      <div class="periodo">
+        <span id="txt-mensual" class="activo">Mensual</span>
+        <label class="interruptor">
+          <input type="checkbox" id="cambiar-periodo">
+          <span class="deslizador"></span>
+        </label>
+        <span id="txt-anual">Anual <em>-20%</em></span>
+      </div>
+
       <div class="planes">
         <div class="plan">
           <h3>Básico</h3>
-          <p class="precio">$80.000 <span>COP / mes</span></p>
+          <p class="precio" data-mensual="80000">$80.000 <span>COP / mes</span></p>
+          <p class="precio-anual"></p>
           <p class="plan-descripcion">Para empezar a moverte</p>
           <ul>
             <li>✔ Rutina de entrenamiento</li>
             <li>✔ 3 días por semana</li>
             <li>✔ Seguimiento mensual</li>
           </ul>
-          <a href="#contacto" class="boton boton-borde">Elegir</a>
+          <a href="#contacto" class="boton boton-borde elegir-plan" data-plan="Básico">Elegir</a>
         </div>
 
         <div class="plan destacado">
           <span class="popular">Más popular</span>
           <h3>Pro</h3>
-          <p class="precio">$150.000 <span>COP / mes</span></p>
+          <p class="precio" data-mensual="150000">$150.000 <span>COP / mes</span></p>
+          <p class="precio-anual"></p>
           <p class="plan-descripcion">Para resultados visibles</p>
           <ul>
             <li>✔ Rutina personalizada</li>
@@ -143,12 +182,13 @@
             <li>✔ Guía de nutrición</li>
             <li>✔ Seguimiento semanal</li>
           </ul>
-          <a href="#contacto" class="boton">Elegir</a>
+          <a href="#contacto" class="boton elegir-plan" data-plan="Pro">Elegir</a>
         </div>
 
         <div class="plan">
           <h3>Premium</h3>
-          <p class="precio">$220.000 <span>COP / mes</span></p>
+          <p class="precio" data-mensual="220000">$220.000 <span>COP / mes</span></p>
+          <p class="precio-anual"></p>
           <p class="plan-descripcion">Acompañamiento completo</p>
           <ul>
             <li>✔ Todo lo del plan Pro</li>
@@ -156,16 +196,50 @@
             <li>✔ Plan de suplementación</li>
             <li>✔ Asesoría por chat</li>
           </ul>
-          <a href="#contacto" class="boton boton-borde">Elegir</a>
+          <a href="#contacto" class="boton boton-borde elegir-plan" data-plan="Premium">Elegir</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== Llamado a la acción ===== -->
+    <!-- ===== Contacto ===== -->
     <section id="contacto" class="contacto">
       <h2>Tu mejor versión comienza <span>hoy</span></h2>
-      <p>Escríbenos y agenda tu evaluación inicial.</p>
-      <a href="mailto:correo@ejemplo.com" class="boton boton-oscuro">Contáctanos</a>
+      <p>Déjanos tus datos y te escribimos por WhatsApp para agendar tu evaluación.</p>
+
+      <form id="form-contacto" class="form-contacto" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Tu nombre">
+          <small class="error"></small>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" placeholder="300 123 4567">
+          <small class="error"></small>
+        </div>
+        <div class="campo">
+          <label for="plan">Plan</label>
+          <select id="plan">
+            <option value="">Elige un plan</option>
+            <option>Básico</option>
+            <option>Pro</option>
+            <option>Premium</option>
+          </select>
+          <small class="error"></small>
+        </div>
+        <div class="campo">
+          <label for="objetivo">Objetivo</label>
+          <select id="objetivo">
+            <option value="">Elige tu objetivo</option>
+            <option>Fuerza</option>
+            <option>Hipertrofia</option>
+            <option>Bajar grasa</option>
+            <option>Cardio y resistencia</option>
+          </select>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="boton boton-oscuro">Enviar por WhatsApp</button>
+      </form>
     </section>
 
   </main>
@@ -176,5 +250,6 @@
     <p>© 2026 Entrenamiento Personal. Todos los derechos reservados.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
