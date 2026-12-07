@@ -219,7 +219,7 @@ h1, h2, h3, .logo, .numero {
 /* ===== Tarjetas de servicios ===== */
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 25px;
 }
 
@@ -301,6 +301,20 @@ h1, h2, h3, .logo, .numero {
 
 .plan h3 {
   font-size: 2.4rem;
+}
+
+.precio {
+  font-family: "Bebas Neue", Arial, sans-serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--amarillo);
+  margin: 5px 0;
+}
+
+.precio span {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
 }
 
 .plan-descripcion {
