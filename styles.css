@@ -84,7 +84,16 @@ h1, h2, h3, .logo, .numero {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.8rem;
+}
+
+.logo-icono {
+  width: 30px;
+  height: 30px;
+  color: var(--naranja);
 }
 
 .logo span {
@@ -167,9 +176,21 @@ h1, h2, h3, .logo, .numero {
   flex-wrap: wrap;
 }
 
-.portada-icono {
-  font-size: 180px;
-  animation: flotar 3s ease-in-out infinite;
+.portada-foto {
+  flex-shrink: 0;
+  width: 420px;
+  height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid var(--naranja);
+  box-shadow: 0 20px 60px rgba(255, 107, 0, 0.3);
+  transform: rotate(2deg);
+}
+
+.portada-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @keyframes flotar {
@@ -185,6 +206,17 @@ h1, h2, h3, .logo, .numero {
   gap: 15px;
   padding: 25px 6%;
   background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+}
+
+.beneficio::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--naranja);
+  vertical-align: middle;
 }
 
 .beneficio {
@@ -224,6 +256,7 @@ h1, h2, h3, .logo, .numero {
 }
 
 .tarjeta {
+  overflow: hidden;
   background: var(--fondo-2);
   border: 1px solid var(--fondo-3);
   border-radius: 18px;
@@ -238,9 +271,18 @@ h1, h2, h3, .logo, .numero {
   box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
 }
 
-.icono {
-  font-size: 55px;
-  margin-bottom: 15px;
+.tarjeta:hover .tarjeta-foto {
+  transform: scale(1.05);
+}
+
+.tarjeta-foto {
+  display: block;
+  width: calc(100% + 50px);
+  height: 190px;
+  margin: -30px -25px 20px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+  transition: transform 0.4s;
 }
 
 .tarjeta h3 {
@@ -646,8 +688,11 @@ footer {
     justify-content: center;
   }
 
-  .portada-icono {
-    font-size: 120px;
+  .portada-foto {
+    width: 100%;
+    max-width: 380px;
+    height: 300px;
+    transform: none;
   }
 
   .plan.destacado {
