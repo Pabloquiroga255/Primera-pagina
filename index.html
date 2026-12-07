@@ -1,156 +1,164 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entrenamiento Personal</title>
-
-<style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family: Arial, Helvetica, sans-serif;
-    }
-
-    body{
-        background: linear-gradient(135deg, #0f172a, #1e293b);
-        color:white;
-    }
-
-    header{
-        text-align:center;
-        padding:50px 20px;
-        background: linear-gradient(90deg, #ff6b00, #ffb703);
-    }
-
-    header h1{
-        font-size:3rem;
-        margin-bottom:10px;
-    }
-
-    header p{
-        font-size:1.2rem;
-    }
-
-    .container{
-        max-width:1200px;
-        margin:auto;
-        padding:40px 20px;
-    }
-
-    .cards{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-        gap:25px;
-    }
-
-    .card{
-        background:#1e293b;
-        border-radius:15px;
-        padding:25px;
-        text-align:center;
-        transition:0.3s;
-        box-shadow:0 5px 15px rgba(0,0,0,0.3);
-    }
-
-    .card:hover{
-        transform:translateY(-10px);
-        background:#334155;
-    }
-
-    .icon{
-        font-size:60px;
-        margin-bottom:15px;
-    }
-
-    .card h3{
-        color:#ffb703;
-        margin-bottom:10px;
-    }
-
-    .beneficios{
-        margin-top:50px;
-        display:flex;
-        flex-wrap:wrap;
-        gap:20px;
-        justify-content:center;
-    }
-
-    .beneficio{
-        background:#ff6b00;
-        padding:15px 25px;
-        border-radius:30px;
-        font-weight:bold;
-    }
-
-    footer{
-        text-align:center;
-        padding:25px;
-        background:#0f172a;
-        margin-top:40px;
-    }
-
-    .hero-image{
-        text-align:center;
-        font-size:120px;
-        margin:30px 0;
-    }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrenamiento Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-    <h1>💪 Entrenamiento Personal</h1>
-    <p>Transforma tu cuerpo y mejora tu salud con un plan profesional.</p>
-</header>
+  <!-- ===== Menú ===== -->
+  <nav class="menu">
+    <a href="#inicio" class="logo">💪 FIT<span>PRO</span></a>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#contacto" class="boton-menu">Empieza hoy</a></li>
+    </ul>
+  </nav>
 
-<div class="container">
-
-    <div class="hero-image">
-        🏋️
+  <!-- ===== Portada ===== -->
+  <header id="inicio" class="portada">
+    <div class="portada-texto">
+      <span class="etiqueta">Entrenamiento personal</span>
+      <h1>Transforma tu cuerpo, <span class="resaltado">mejora tu vida</span></h1>
+      <p>Planes de entrenamiento y nutrición hechos a tu medida, con acompañamiento en cada paso para que veas resultados reales.</p>
+      <div class="portada-botones">
+        <a href="#planes" class="boton">Ver planes</a>
+        <a href="#servicios" class="boton boton-borde">Conocer más</a>
+      </div>
     </div>
+    <div class="portada-icono">🏋️</div>
+  </header>
 
-    <div class="cards">
+  <!-- ===== Beneficios ===== -->
+  <section class="beneficios">
+    <div class="beneficio">🔥 Quema grasa</div>
+    <div class="beneficio">💪 Gana músculo</div>
+    <div class="beneficio">⚡ Más energía</div>
+    <div class="beneficio">❤️ Mejor salud</div>
+  </section>
 
-        <div class="card">
-            <div class="icon">🏃</div>
-            <h3>Cardio</h3>
-            <p>Mejora tu resistencia, quema calorías y fortalece tu corazón.</p>
+  <main>
+
+    <!-- ===== Servicios ===== -->
+    <section id="servicios" class="seccion">
+      <h2 class="titulo">Nuestros <span>servicios</span></h2>
+      <p class="subtitulo">Todo lo que necesitas para alcanzar tu mejor versión.</p>
+
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <div class="icono">🏃</div>
+          <h3>Cardio</h3>
+          <p>Mejora tu resistencia, quema calorías y fortalece tu corazón.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">🏋️‍♂️</div>
+          <h3>Fuerza</h3>
+          <p>Incrementa tu masa muscular y potencia física con ejercicios guiados.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">🥗</div>
+          <h3>Nutrición</h3>
+          <p>Planes alimenticios adaptados a tus objetivos y estilo de vida.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">📈</div>
+          <h3>Seguimiento</h3>
+          <p>Control constante de tus avances para maximizar resultados.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Cómo funciona ===== -->
+    <section id="como-funciona" class="seccion">
+      <h2 class="titulo">¿Cómo <span>funciona</span>?</h2>
+      <p class="subtitulo">Empezar es fácil: solo tres pasos.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <span class="numero">01</span>
+          <h3>Evaluación</h3>
+          <p>Conocemos tu condición física, tus metas y tu disponibilidad de tiempo.</p>
+        </div>
+        <div class="paso">
+          <span class="numero">02</span>
+          <h3>Plan a tu medida</h3>
+          <p>Diseñamos tu rutina de entrenamiento y tu guía de alimentación.</p>
+        </div>
+        <div class="paso">
+          <span class="numero">03</span>
+          <h3>Resultados</h3>
+          <p>Medimos tu progreso cada semana y ajustamos el plan cuando lo necesites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Planes ===== -->
+    <section id="planes" class="seccion">
+      <h2 class="titulo">Elige tu <span>plan</span></h2>
+      <p class="subtitulo">Opciones para cada objetivo.</p>
+
+      <div class="planes">
+        <div class="plan">
+          <h3>Básico</h3>
+          <p class="plan-descripcion">Para empezar a moverte</p>
+          <ul>
+            <li>✔ Rutina de entrenamiento</li>
+            <li>✔ 3 días por semana</li>
+            <li>✔ Seguimiento mensual</li>
+          </ul>
+          <a href="#contacto" class="boton boton-borde">Elegir</a>
         </div>
 
-        <div class="card">
-            <div class="icon">🏋️‍♂️</div>
-            <h3>Fuerza</h3>
-            <p>Incrementa tu masa muscular y potencia física con ejercicios guiados.</p>
+        <div class="plan destacado">
+          <span class="popular">Más popular</span>
+          <h3>Pro</h3>
+          <p class="plan-descripcion">Para resultados visibles</p>
+          <ul>
+            <li>✔ Rutina personalizada</li>
+            <li>✔ 5 días por semana</li>
+            <li>✔ Guía de nutrición</li>
+            <li>✔ Seguimiento semanal</li>
+          </ul>
+          <a href="#contacto" class="boton">Elegir</a>
         </div>
 
-        <div class="card">
-            <div class="icon">🥗</div>
-            <h3>Nutrición</h3>
-            <p>Planes alimenticios adaptados a tus objetivos y estilo de vida.</p>
+        <div class="plan">
+          <h3>Premium</h3>
+          <p class="plan-descripcion">Acompañamiento completo</p>
+          <ul>
+            <li>✔ Todo lo del plan Pro</li>
+            <li>✔ Plan de comidas detallado</li>
+            <li>✔ Asesoría por chat</li>
+          </ul>
+          <a href="#contacto" class="boton boton-borde">Elegir</a>
         </div>
+      </div>
+    </section>
 
-        <div class="card">
-            <div class="icon">📈</div>
-            <h3>Seguimiento</h3>
-            <p>Control constante de tus avances para maximizar resultados.</p>
-        </div>
+    <!-- ===== Llamado a la acción ===== -->
+    <section id="contacto" class="contacto">
+      <h2>Tu mejor versión comienza <span>hoy</span></h2>
+      <p>Escríbenos y agenda tu evaluación inicial.</p>
+      <a href="mailto:correo@ejemplo.com" class="boton boton-oscuro">Contáctanos</a>
+    </section>
 
-    </div>
+  </main>
 
-    <div class="beneficios">
-        <div class="beneficio">🔥 Quema grasa</div>
-        <div class="beneficio">💪 Gana músculo</div>
-        <div class="beneficio">⚡ Más energía</div>
-        <div class="beneficio">❤️ Mejor salud</div>
-    </div>
-
-</div>
-
-<footer>
-    <p>© 2026 Entrenamiento Personal Gym | Tu mejor versión comienza hoy.</p>
-</footer>
+  <!-- ===== Pie de página ===== -->
+  <footer>
+    <a href="#inicio" class="logo">💪 FIT<span>PRO</span></a>
+    <p>© 2026 Entrenamiento Personal. Todos los derechos reservados.</p>
+  </footer>
 
 </body>
 </html>
