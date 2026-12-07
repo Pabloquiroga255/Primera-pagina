@@ -1,6 +1,6 @@
 // ===== Configuración =====
 // Cambia este número por el tuyo: 57 (Colombia) + número, sin espacios ni +
-const NUMERO_WHATSAPP = "573000000000";
+const NUMERO_WHATSAPP = "573213368603";
 const DESCUENTO_ANUAL = 0.2; // 20 %
 
 // Convierte 150000 en "150.000"
